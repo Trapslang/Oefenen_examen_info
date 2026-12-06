@@ -1,0 +1,67 @@
+================================================================================
+C# OEFENINGEN - VOORBEREIDING EXAMEN INFORMATICA WETENSCHAPPEN (07/12/2026)
+================================================================================
+
+--- OEFENING 1: Werken met een List (Hoofdstuk 10) ---
+Schrijf een C#-consoleprogramma dat de volgende stappen uitvoert:
+- Vraag de gebruiker om een aantal getallen in te voeren en sla deze op in een List<int>.
+- Zoek het grootste getal en het kleinste getal in de List.
+- Verwijder het kleinste getal uit de List en print de overgebleven elementen.
+- Bereken het gemiddelde van de overgebleven getallen en print dit op het scherm.
+
+
+--- OEFENING 2: Vierkantsvergelijkingen oplossen met de Math-bibliotheek (Hoofdstuk 11) ---
+Schrijf een C#-consoleprogramma dat het volgende doet:
+- Vraag de gebruiker om drie getallen a, b en c in te voeren (voor een tweedegraadsvergelijking van de vorm ax^2 + bx + c = 0).
+- Bereken de discriminant D = b^2 - 4ac door gebruik te maken van Math.Pow.
+- Toon de wortels (oplossingen) van de vergelijking op het scherm.
+- Bonus/Uitdaging: Als de discriminant kleiner is dan 0, gebruik dan System.Numerics.Complex om de complexe oplossingen te tonen.
+
+
+--- OEFENING 3: Tweedimensionale Array - Tafels van vermenigvuldiging (Hoofdstuk 9) ---
+Schrijf een C#-consoleprogramma dat het volgende doet:
+- Maak een tweedimensionale array van afmetingen 4x4.
+- Vul de array met de tafels van 1 t.e.m. 4 (bijvoorbeeld: rij 1 = tafel van 1, rij 2 = tafel van 2, enz.).
+- Print de tabel netjes op het scherm.
+
+
+--- OEFENING 4: Functies & Overbelasting (Hoofdstuk 8) ---
+Schrijf een C#-consoleprogramma met de volgende onderdelen:
+- Maak een functie Kwadraat(int getal) die het kwadraat van een geheel getal berekent en teruggeeft.
+- Maak een tweede functie met dezelfde naam Kwadraat(double getal) (overloading) die het kwadraat van een kommagetal teruggeeft.
+- Maak een functie BepaalTeken(int getal) die een string teruggeeft met de tekst "Positief", "Negatief" of "Nul".
+- Vraag in je hoofdprogramma (Main) om een geheel getal en een kommagetal aan de gebruiker, roep alle drie de functies aan en print de resultaten overzichtelijk op het scherm.
+
+
+--- GROTE COMBINATIE-OEFENING 1: De Cijferanalyse ---
+Schrijf een C#-consoleprogramma dat voldoet aan de volgende eisen:
+1. Functie maken:
+   - Schrijf een functie genaamd BerekenGemiddelde die een List<double> (of List<int>) als parameter binnenkrijgt en het gemiddelde (als een double) berekend teruggeeft.
+2. Inlezen met Exception Handling (try-catch):
+   - Vraag de gebruiker hoeveel getallen hij wil invoeren.
+   - Vraag daarna in een for-loop om al die getallen stuk voor stuk in te voeren.
+   - Gebruik een try-catch blok bij het inlezen van elk getal om een FormatException netjes op te vangen als de gebruiker per ongeluk tekst in plaats van een getal typt. Geef dan een waarschuwing en vraag het getal opnieuw.
+3. Opslaan en Verwerken:
+   - Sla alle correct ingevoerde getallen op in een List.
+   - Roep jouw gemaakte functie BerekenGemiddelde aan met deze lijst en print het resultaat uit.
+4. Zoeken met een Loop:
+   - Loop met een foreach-loop door de lijst om te kijken welk getal het grootste is en print dit ook op het scherm.
+
+
+--- GROTE COMBINATIE-OEFENING 2: Temperatuurstation ---
+Bouw een programma dat de gemeten temperaturen van een weerstation over 5 dagen bijhoudt en analyseert in een vaste array:
+1. Array aanmaken & vullen met try-catch:
+   - Maak een 1D-array aan voor 5 kommagetallen (double[] temperaturen = new double[5];).
+   - Vraag de gebruiker via een for-loop voor elke dag (Dag 1 t.e.m. Dag 5) om de temperatuur in te voeren en sla deze op in de array.
+   - Vang een mogelijke FormatException op met een try-catch als de gebruiker een ongeldige tekst invoert.
+2. Functie 1 - Temperatuur status (string teruggeven):
+   - Schrijf een functie BepaalWeerType(double temp) die op basis van de temperatuur een string teruggeeft (if - else if - else):
+     * Onder 0: "Vriesweer"
+     * Tussen 0 en 15 (inclusief 0 en 15): "Fris"
+     * Boven 15 t.e.m. 25: "Aangenaam"
+     * Boven 25: "Warm"
+3. Functie 2 - Overzicht printen (void):
+   - Schrijf een tweede functie ToonOverzicht(double[] temps) die de hele array doorloopt (for-loop) en per dag netjes afdrukt wat de temperatuur was en welk weertype daarbij hoort (door binnen deze functie BepaalWeerType aan te roepen).
+   - Voorbeeld output: "Dag 1: 18,5 °C -> Aangenaam"
+4. Extra uitdaging (Optioneel - 2D-Array):
+   - Maak er een double[3, 5] 2D-array van voor 3 steden en 5 dagen per stad, en bereken per stad de hoogste temperatuur.
